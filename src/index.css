@@ -1,0 +1,49 @@
+:root {
+  --navy: #123b7a;
+  --navy-deep: #0a1f4a;
+  --primary: #174d97;
+  --blue: var(--primary);
+  --red: #c81e2b;
+  --gold: #c9a227;
+  --ink: #2d3e5c;
+  --heading: #0b1f4d;
+  --muted: #6c788c;
+  --placeholder: #9aa5b6;
+  --border: #d5dce6;
+  --checkbox-border: #b8c1cf;
+  --field-bg: #f8fafd;
+  --page-bg: #f0f4fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+}
+
+/* Shown while the app asks the server who is signed in (GET /auth/me). */
+.route-loading {
+  margin: 0;
+  padding: 48px 24px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

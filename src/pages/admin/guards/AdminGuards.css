@@ -1,0 +1,65 @@
+/* Hallmark · page: Guards (admin) · genre: utilitarian admin · theme: existing admin tokens (index.css)
+ * Builds on AdminApplicants.css (.page-applicants) and AdminUsers.css (.page-users).
+ * Stat cards copy the Dashboard's (.page-dashboard .stat) values so the two pages look the same.
+ * states: default · hover · focus (layout ring) · active · disabled · loading (aria-busy) · error · success (status line)
+ */
+.page-guards .stats {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.page-guards .stat {
+  padding: 26px 28px 24px;
+  color: var(--heading);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-guards .stat p { margin: 0; }
+.page-guards .stat-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 15px; font-weight: 600; color: #5b6b8c;
+}
+.page-guards .stat-icon {
+  display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px;
+}
+.page-guards .stat-icon.pending { color: #8a5a00; background: #fdecc0; }
+.page-guards .stat-icon.approved { color: #1b7a43; background: #d7f2e1; }
+.page-guards .stat-icon.total { color: #fff; background: rgba(255, 255, 255, 0.2); }
+.page-guards .stat-value {
+  margin-top: 22px; font-size: 46px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.page-guards .stat-note { margin-top: 8px; font-size: 14px; color: #5f6b80; }
+.page-guards .stat-total { color: #fff; background: #1a47b8; }
+.page-guards .stat-total .stat-head,
+.page-guards .stat-total .stat-note { color: #e3ebff; }
+
+/* Guard / Last gate / Today / Status / Actions */
+.page-guards .row { grid-template-columns: 2.3fr 1.5fr 1fr 0.9fr 2fr; }
+.page-guards .today span { font-variant-numeric: tabular-nums; }
+
+.page-guards .pill.duty-on { color: #14532d; background: #d7f2e1; }
+.page-guards .pill.duty-off { color: #374151; background: #e5e7eb; }
+
+.page-guards .guards-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  margin: 24px 26px; padding: 40px 24px; text-align: center;
+  border: 1px dashed #dbe3f1; border-radius: 14px;
+}
+.page-guards .guards-empty strong { font-size: 17px; color: var(--heading); }
+.page-guards .guards-empty span:last-child { max-width: 340px; font-size: 14px; color: #5b6b8c; }
+.page-guards .empty-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 8px;
+  color: var(--primary); background: #e8eefb; border-radius: 50%;
+}
+
+.page-guards .table-foot .awaiting i { background: #15803d; }
+
+@media (max-width: 900px) {
+  .page-guards .stats { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+  .page-guards .stat { padding: 20px 20px 18px; }
+  .page-guards .stat-value { margin-top: 14px; font-size: 38px; }
+  .page-guards .guards-empty { margin: 16px; }
+  .page-guards .row.body > .submitted:not(.today) { grid-column: 1 / -1; }
+}

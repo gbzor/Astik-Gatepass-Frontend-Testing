@@ -1,0 +1,139 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.admin-sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 16px 28px;
+  background: var(--navy-deep);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+.brand img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-text strong { font-size: 17px; font-weight: 700; color: #fff; }
+.brand-text span { margin-top: 2px; font-size: 12.5px; color: #7fb0ff; }
+
+.nav {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #dbe5f7;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.nav-btn.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+.nav-btn.disabled { opacity: 0.55; cursor: not-allowed; }
+.nav-btn.disabled:hover { background: transparent; }
+.nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+.signout {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--red);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.signout:hover { filter: brightness(1.12); }
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 48px 44px;
+}
+
+/* Keyboard focus: always visible, never animated. Gold on the dark sidebar, blue on the page. */
+.layout :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.admin-sidebar :focus-visible {
+  outline-color: var(--gold);
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy-deep);
+  border-radius: 10px;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+.main:focus { outline: none; }
+.main h1 { text-wrap: balance; }
+.layout button,
+.layout a,
+.layout label { touch-action: manipulation; }
+
+.status-msg {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #6b7280;
+}
+.status-msg.error { color: var(--red); }
+
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; padding: 20px 16px; }
+  .nav { margin-top: 18px; flex-direction: row; flex-wrap: wrap; }
+  .nav-btn { flex: 1; min-width: 130px; justify-content: center; }
+  .signout { margin-top: 14px; }
+  .nav-btn { min-width: 120px; }
+  .main { padding: 24px 18px; }
+}
+
+/* Phones: keep each menu label on one line. */
+@media (max-width: 480px) {
+  /* Two columns, so 7 admin links (or 2 guard links) never squeeze into one overlapping row. */
+  .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-btn { min-width: 0; gap: 8px; padding: 0 10px; font-size: 14px; white-space: nowrap; justify-content: flex-start; overflow: hidden; }
+}

@@ -1,0 +1,109 @@
+/* Hallmark · page: Notifications (admin) · genre: utilitarian admin · theme: existing admin tokens
+ * Builds on AdminApplicants.css (.page-applicants) and the dialog field styles (rd-*).
+ * states: default · hover · focus · active · disabled · loading (aria-busy / "Sending…") · error · success
+ */
+.page-notifications .notif-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px;
+}
+.page-notifications .notif-stat {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-notifications .notif-stat-label { font-size: 13.5px; font-weight: 700; color: #475a7e; }
+.page-notifications .notif-stat-value { font-size: 30px; font-weight: 800; color: var(--heading); font-variant-numeric: tabular-nums; }
+.page-notifications .notif-stat-note { font-size: 12.5px; color: #5f6b80; }
+.page-notifications .notif-stat.failed .notif-stat-value { color: #b4202d; }
+.page-notifications .notif-stat.sent .notif-stat-value { color: #15803d; }
+
+.page-notifications .notice-grid {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px;
+}
+.page-notifications .notice-card {
+  display: flex; flex-direction: column; gap: 16px; padding: 24px 26px;
+  background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-notifications .notice-card h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--heading); }
+.page-notifications .notice-card :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.page-notifications .notice-card .rd-field input:focus-visible,
+.page-notifications .notice-card .rd-field textarea:focus-visible,
+.page-notifications .notice-card .rd-field select:focus-visible { outline: none; }
+.page-notifications .notice-actions { display: flex; justify-content: flex-end; }
+
+.page-notifications .choice-list { display: flex; flex-direction: column; gap: 4px; }
+.page-notifications .choice {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
+  font-size: 15px; color: #0f1b3d; border-radius: 10px; cursor: pointer;
+}
+.page-notifications .choice:hover { background: #f1f5fb; }
+.page-notifications .choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); }
+
+.page-notifications .picker-results,
+.page-notifications .picker-chips { list-style: none; margin: 4px 0 0; padding: 0; }
+.page-notifications .picker-results { border: 1px solid #e3e9f4; border-radius: 12px; overflow: hidden; }
+.page-notifications .picker-results li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px;
+  border-bottom: 1px solid #eef1f7;
+}
+.page-notifications .picker-results li:last-child { border-bottom: 0; }
+.page-notifications .picker-results span { display: flex; flex-direction: column; min-width: 0; font-size: 14px; }
+.page-notifications .picker-results small { color: #5f6b80; overflow-wrap: anywhere; }
+.page-notifications .picker-results .rd-link { min-height: 44px; }
+.page-notifications .picker-results .rd-link:disabled { opacity: 0.55; cursor: default; }
+.page-notifications .picker-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.page-notifications .picker-chips li {
+  display: inline-flex; align-items: center; gap: 4px; padding-left: 12px;
+  font-size: 13.5px; font-weight: 600; color: #1a47b8; background: #e3ebfb; border-radius: 999px;
+}
+.page-notifications .picker-chips button {
+  display: grid; place-items: center; width: 36px; height: 36px; color: inherit;
+  background: transparent; border: 0; border-radius: 50%; cursor: pointer;
+}
+.page-notifications .picker-chips button:hover { background: rgba(26, 71, 184, 0.12); }
+
+/* History table */
+.page-notifications .users-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 26px 0;
+}
+.page-notifications .users-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--heading); }
+.page-notifications .table-card { margin-top: 20px; }
+.page-notifications .status-select { display: flex; align-items: center; gap: 8px; }
+.page-notifications .status-select label { font-size: 14px; font-weight: 700; color: #1b2a4a; }
+.page-notifications .status-select select {
+  min-height: 44px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--heading);
+  background: #f1f5fb; border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+}
+.page-notifications .status-select select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.page-notifications .row { grid-template-columns: 1.6fr 2.6fr 1fr 0.8fr 1fr; }
+.page-notifications .person-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.page-notifications .recipient { font-size: 14px; }
+.page-notifications .message-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13.5px; color: #2d3e5c; }
+.page-notifications .message-cell strong { color: var(--heading); }
+.page-notifications .message-cell span {
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.page-notifications .msg-error { color: #b4202d; font-weight: 600; overflow-wrap: anywhere; }
+
+.page-notifications .pill.channel-email { color: #1a47b8; background: #e3ebfb; }
+.page-notifications .pill.channel-sms { color: #6a35c8; background: #ece4fb; }
+.page-notifications .pill.notif-sent { color: #14532d; background: #d7f2e1; }
+.page-notifications .pill.notif-failed { color: #8e1b26; background: #fbe1e3; }
+.page-notifications .pill.notif-pending { color: #7a4b00; background: #fdecc0; }
+
+.page-notifications .status-msg.ok { color: #14532d; font-weight: 600; }
+.page-notifications .status-msg:empty { padding: 0; }
+
+@media (max-width: 1100px) {
+  .page-notifications .notice-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .page-notifications .notif-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .page-notifications .notice-card { padding: 18px 16px; }
+  .page-notifications .users-head { padding: 16px 16px 0; }
+  .page-notifications .status-select { width: 100%; }
+  .page-notifications .status-select select { flex: 1; }
+  .page-notifications .row.body > .message-cell { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .page-notifications .notif-stats { grid-template-columns: 1fr; }
+}

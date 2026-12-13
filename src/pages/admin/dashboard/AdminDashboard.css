@@ -1,0 +1,235 @@
+.page-dashboard h1,
+.page-dashboard h2,
+.page-dashboard p,
+.page-dashboard ul {
+  margin: 0;
+  padding: 0;
+}
+
+.page-dashboard .topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-dashboard h1 {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--heading);
+}
+.page-dashboard .subtitle {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #5b6b8c;
+}
+
+.page-dashboard .profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 26px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-dashboard .profile-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.page-dashboard .profile-text strong { font-size: 15px; font-weight: 700; color: var(--heading); }
+.page-dashboard .profile-text span { font-size: 13px; color: #6c788c; }
+.page-dashboard .avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--primary);
+  background: #dde7fb;
+}
+.page-dashboard .avatar .icon { width: 21px; height: 21px; }
+
+.page-dashboard .stats {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.page-dashboard .stat {
+  padding: 26px 28px 24px;
+  color: var(--heading);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-dashboard .stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #5b6b8c;
+}
+.page-dashboard .stat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.page-dashboard .stat-icon .icon { width: 22px; height: 22px; }
+.page-dashboard .stat-icon.pending { color: #8a5a00; background: #fdecc0; }
+.page-dashboard .stat-icon.approved { color: #1b7a43; background: #d7f2e1; }
+.page-dashboard .stat-icon.total { color: #fff; background: rgba(255, 255, 255, 0.2); }
+
+.page-dashboard .stat-value {
+  margin-top: 22px;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.page-dashboard .stat-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #5f6b80;
+}
+
+.page-dashboard .stat-total {
+  color: #fff;
+  background: #1a47b8;
+}
+.page-dashboard .stat-total .stat-head,
+.page-dashboard .stat-total .stat-note { color: #e3ebff; }
+
+/* Cards that open a page */
+.page-dashboard .stat-link {
+  display: block;
+  text-decoration: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.page-dashboard .stat-link:hover {
+  box-shadow: 0 8px 22px rgba(15, 40, 100, 0.12);
+  transform: translateY(-1px);
+}
+
+.page-dashboard .activity {
+  flex: 1;
+  min-height: 320px;
+  margin-top: 32px;
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-dashboard .activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page-dashboard .activity h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading);
+}
+.page-dashboard .view-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+.page-dashboard .view-all:hover { text-decoration: underline; }
+
+.page-dashboard .activity-list {
+  list-style: none;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.page-dashboard .activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--field-bg);
+  border: 1px solid #e6ebf4;
+  border-radius: 12px;
+}
+.page-dashboard .activity-text {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+.page-dashboard .activity-time { font-size: 13px; color: #5f6b80; white-space: nowrap; }
+
+.page-dashboard .activity-empty {
+  flex: 1;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed #dbe3f1;
+  border-radius: 14px;
+}
+.page-dashboard .activity-empty strong { font-size: 17px; color: var(--heading); }
+.page-dashboard .activity-empty span { max-width: 340px; font-size: 14px; color: #5b6b8c; }
+.page-dashboard .empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  color: var(--primary);
+  background: #e8eefb;
+  border-radius: 50%;
+}
+.page-dashboard .empty-icon .icon { width: 26px; height: 26px; }
+
+/* Dark text on a light tint: readable, and the word carries the meaning (not the colour). */
+.page-dashboard .badge {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.page-dashboard .badge.user_registered { color: #17368f; background: #dce7ff; }
+.page-dashboard .badge.vehicle_registered { color: #115e59; background: #d8f3ec; }
+.page-dashboard .badge.sticker_submitted { color: #7a4b00; background: #fef0c7; }
+.page-dashboard .badge.sticker_approved { color: #14532d; background: #d5f5df; }
+.page-dashboard .badge.sticker_rejected { color: #8e1b26; background: #ffdfe2; }
+
+@media (max-width: 900px) {
+  .page-dashboard h1 { font-size: 28px; }
+  .page-dashboard .topbar { flex-wrap: wrap; }
+  .page-dashboard .stats { grid-template-columns: 1fr; }
+  .page-dashboard .profile { padding-left: 12px; }
+  .page-dashboard .activity { padding: 22px 18px; }
+  .page-dashboard .activity-item { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .page-dashboard .activity-text { line-height: 1.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-dashboard .stat-link { transition: none; }
+  .page-dashboard .stat-link:hover { transform: none; }
+}
