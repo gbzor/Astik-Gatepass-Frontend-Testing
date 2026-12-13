@@ -1,0 +1,149 @@
+.page-applicants h1,
+.page-applicants p { margin: 0; }
+
+.page-applicants .topbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.page-applicants h1 { font-size: 34px; font-weight: 800; color: var(--heading); }
+.page-applicants .subtitle { margin-top: 6px; font-size: 15px; color: #5b6b8c; }
+
+.page-applicants .profile {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 26px;
+  background: #fff; border-radius: 999px; box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06);
+}
+.page-applicants .profile-text { display: flex; flex-direction: column; align-items: flex-end; }
+.page-applicants .profile-text strong { font-size: 15px; font-weight: 700; color: var(--heading); }
+.page-applicants .profile-text span { font-size: 13px; color: #6c788c; }
+.page-applicants .avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--primary); background: #dde7fb; }
+
+.page-applicants .table-card {
+  margin-top: 28px; background: #fff; border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(15, 40, 100, 0.06); overflow: hidden;
+}
+
+.page-applicants .toolbar {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px;
+  padding: 22px 26px;
+}
+.page-applicants .search { position: relative; width: 100%; max-width: 370px; }
+.page-applicants .search svg { position: absolute; left: 18px; top: 23px; transform: translateY(-50%); color: #5b6b8c; pointer-events: none; }
+.page-applicants .search input {
+  width: 100%; height: 46px; padding: 0 18px 0 46px; font-family: inherit; font-size: 16px; color: var(--ink);
+  background: #f1f5fb; border: 1px solid transparent; border-radius: 999px; outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.page-applicants .search input::placeholder { color: #6c788c; }
+.page-applicants .search input:focus-visible { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23, 77, 151, 0.2); }
+
+.page-applicants .filters { display: flex; gap: 6px; padding: 5px; background: #f1f5fb; border-radius: 999px; }
+.page-applicants .filter {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  font-family: inherit; font-size: 14px; font-weight: 700; color: #1b2a4a;
+  background: transparent; border: 0; border-radius: 999px; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.page-applicants .filter:hover:not(.active) { background: rgba(23, 77, 151, 0.08); }
+.page-applicants .filter .count { display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; font-size: 12px; color: #475a7e; background: #e3eaf7; border-radius: 999px; }
+.page-applicants .filter.active { color: #fff; background: #1a47b8; }
+.page-applicants .filter.active .count { color: #fff; background: rgba(255, 255, 255, 0.25); }
+
+/* position: relative keeps the hidden labels (.cell-label, .sr-only, both absolute) inside this scroll box,
+   so they can't stretch the whole page sideways. */
+.page-applicants .table-scroll { position: relative; overflow-x: auto; }
+.page-applicants .rows { list-style: none; margin: 0; padding: 0; }
+.page-applicants .rows[aria-busy="true"] { opacity: 0.6; }
+
+.page-applicants .row {
+  display: grid; grid-template-columns: 2.2fr 1.1fr 1fr 1fr 2.4fr; align-items: center; gap: 16px;
+  min-width: 900px; padding: 0 26px;
+}
+.page-applicants .row.head {
+  height: 40px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: #475a7e;
+  background: #f6f8fc; border-top: 1px solid #e8edf6; border-bottom: 1px solid #e8edf6;
+}
+.page-applicants .row .right { text-align: right; }
+.page-applicants .row.body { min-height: 72px; padding-top: 10px; padding-bottom: 10px; border-bottom: 1px solid #eef1f7; transition: background 0.12s; }
+.page-applicants .row.body:hover { background: #f8fafe; }
+
+.page-applicants .cell-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+.page-applicants .person { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.page-applicants .person-name { font-size: 15px; font-weight: 700; color: var(--heading); overflow-wrap: anywhere; }
+
+.page-applicants .initials {
+  display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0;
+  font-size: 13px; font-weight: 800; border-radius: 50%;
+}
+.page-applicants .initials.blue { color: #1a47b8; background: #e3ebfb; }
+.page-applicants .initials.purple { color: #6a35c8; background: #ece4fb; }
+.page-applicants .initials.green { color: #116b47; background: #daf3e8; }
+.page-applicants .initials.orange { color: #a2440f; background: #fde6d6; }
+
+.page-applicants .submitted { display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; color: var(--heading); }
+.page-applicants .submitted small { font-size: 12.5px; font-weight: 500; color: #5f6b80; }
+
+.page-applicants .pill { display: inline-block; padding: 4px 12px; font-size: 12.5px; font-weight: 700; border-radius: 999px; }
+.page-applicants .pill.type-student { color: #1a47b8; background: #e3ebfb; }
+.page-applicants .pill.type-faculty { color: #6a35c8; background: #ece4fb; }
+.page-applicants .pill.status-pending { color: #7a4b00; background: #fdecc0; }
+.page-applicants .pill.status-approved { color: #14532d; background: #d7f2e1; }
+.page-applicants .pill.status-rejected { color: #8e1b26; background: #fbe1e3; }
+.page-applicants .pill.status-expired { color: #374151; background: #e5e7eb; }
+
+.page-applicants .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+/* width/height reset: the login page's global .btn rule (Auth.css) would otherwise make these full width. */
+.page-applicants .btn {
+  width: auto; height: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none; border-radius: 10px; cursor: pointer;
+  transition: filter 0.15s, background 0.15s, transform 0.05s;
+}
+.page-applicants .btn:active:not(:disabled) { transform: translateY(1px); }
+.page-applicants .btn.approve { color: #fff; background: #15803d; border: 1px solid #15803d; }
+.page-applicants .btn.approve:hover:not(:disabled) { filter: brightness(1.1); }
+.page-applicants .btn.reject { color: #b4202d; background: #fff; border: 1px solid #f0b5ba; }
+.page-applicants .btn.reject:hover:not(:disabled) { background: #fdeef0; }
+.page-applicants .btn.view { color: var(--heading); background: #fff; border: 1px solid #cbd6ec; }
+.page-applicants .btn.view:hover { background: #f1f5fb; }
+.page-applicants .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.page-applicants .empty { padding: 36px 26px; font-size: 14px; color: #5f6b80; }
+.page-applicants .status-msg { margin: 0; padding: 0 26px 16px; }
+
+.page-applicants .table-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 26px;
+  font-size: 13.5px; color: #5f6b80;
+}
+.page-applicants .awaiting { display: inline-flex; align-items: center; gap: 8px; }
+.page-applicants .awaiting i { width: 8px; height: 8px; background: #d97706; border-radius: 50%; }
+
+@media (max-width: 900px) {
+  .page-applicants h1 { font-size: 28px; }
+  .page-applicants .toolbar { padding: 16px; }
+  .page-applicants .search { max-width: none; }
+  .page-applicants .row { padding: 0 16px; }
+  .page-applicants .table-foot { padding: 14px 16px; }
+  .page-applicants .status-msg { padding: 0 16px 14px; }
+}
+
+/* Phones and small tablets: each application becomes a card instead of a wide table row. */
+@media (max-width: 900px) {
+  .page-applicants .row { min-width: 0; }
+  .page-applicants .row.head { display: none; }
+  .page-applicants .row.body {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    padding: 16px;
+  }
+  .page-applicants .row.body > .person,
+  .page-applicants .row.body > .actions { grid-column: 1 / -1; }
+  .page-applicants .row.body > .submitted { font-size: 13.5px; }
+  .page-applicants .cell-label { position: static; width: auto; height: auto; clip: auto; font-weight: 500; color: #5f6b80; }
+  .page-applicants .actions { justify-content: stretch; }
+  .page-applicants .actions .btn { flex: 1 1 120px; }
+  .page-applicants .filters { width: 100%; }
+  .page-applicants .filter { flex: 1; justify-content: center; padding: 0 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-applicants .btn,
+  .page-applicants .filter,
+  .page-applicants .search input { transition: none; }
+}

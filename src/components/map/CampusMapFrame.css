@@ -1,0 +1,400 @@
+/* Hallmark · component: campus map frame · genre: modern-minimal · theme: app (Astik GatePass tokens)
+ * states: default · hover · focus · active · disabled · loading · error · success(live)
+ * contrast: status text colours checked at 4.5:1 or more on white
+ */
+
+.cmf-host {
+  container: cmf / inline-size;
+}
+
+.cmf {
+  /* App tokens (src/index.css) + map status colours. Status colours match the backend's statuses. */
+  --cmf-ink: var(--heading, #0b1f4d);
+  --cmf-muted: #5f6e85;
+  --cmf-line: #dce5f1;
+  --cmf-tint: #f6f9fd;
+  --cmf-ground: #eef2f8;
+  --cmf-focus: var(--gold, #c9a227);
+  --cmf-accent: var(--primary, #174d97);
+  --cmf-available: #2e7d32;
+  --cmf-almost_full: #8a5300;
+  --cmf-full: #c62828;
+  --cmf-closed: #5f6b7a;
+  --cmf-gate: #7a5a00;
+  --cmf-gate-bg: #fff4d6;
+  --cmf-radius: 12px;
+  --cmf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ─── Map viewport (the real MapLibre map will fill this exact box) ─── */
+.cmf-viewport {
+  position: relative;
+  width: 100%;
+  max-height: min(78dvh, 760px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--cmf-line);
+  border-radius: var(--cmf-radius);
+  background: var(--cmf-ground);
+}
+
+.cmf-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cmf-campus {
+  fill: #fff;
+  stroke: var(--cmf-accent);
+  stroke-width: 3;
+  stroke-dasharray: 10 7;
+  stroke-linejoin: round;
+}
+
+.cmf-landmark {
+  fill: #8a96a8;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.cmf-section {
+  cursor: pointer;
+}
+
+.cmf-section polygon {
+  fill: var(--cmf-status);
+  fill-opacity: 0.45;
+  stroke: var(--cmf-status);
+  stroke-width: 3;
+  stroke-linejoin: miter;
+}
+
+@media (hover: hover) {
+  .cmf-section:hover polygon { fill-opacity: 0.65; }
+}
+
+.cmf-section.is-selected polygon {
+  fill-opacity: 0.7;
+  stroke: var(--cmf-focus);
+  stroke-width: 7;
+}
+
+.cmf-label {
+  fill: var(--cmf-status);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+
+.cmf-gate rect {
+  fill: var(--cmf-gate-bg);
+  stroke: var(--cmf-gate);
+  stroke-width: 3;
+}
+
+.cmf-gate text {
+  fill: var(--cmf-gate);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Status colour per section / list item / swatch */
+.cmf-available { --cmf-status: var(--cmf-available); }
+.cmf-almost_full { --cmf-status: var(--cmf-almost_full); }
+.cmf-full { --cmf-status: var(--cmf-full); }
+.cmf-closed { --cmf-status: var(--cmf-closed); }
+
+/* Live-status pill (top left) */
+.cmf-state {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--cmf-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--cmf-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cmf-state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cmf-closed);
+}
+
+.cmf-state-live .cmf-state-dot { background: var(--cmf-available); box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.22); }
+.cmf-state-sample .cmf-state-dot { background: var(--cmf-accent); }
+.cmf-state-reconnecting .cmf-state-dot { background: var(--cmf-almost_full); }
+.cmf-state-error { color: var(--cmf-full); }
+.cmf-state-error .cmf-state-dot { background: var(--cmf-full); }
+
+/* Map credit (bottom right): must stay visible (OpenStreetMap / OpenFreeMap terms) */
+.cmf-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 3px 9px;
+  border-top-left-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--cmf-muted);
+  font-size: 11px;
+}
+
+/* Error message over the map */
+.cmf-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--cmf-ink);
+  font-size: 14px;
+}
+
+.cmf-message p {
+  max-width: 32ch;
+  margin: 0;
+}
+
+.cmf-retry {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cmf-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .cmf-retry:hover { background: var(--navy, #123b7a); }
+}
+.cmf-retry:active { transform: translateY(1px); }
+.cmf-retry:focus-visible { outline: 2px solid var(--cmf-focus); outline-offset: 2px; }
+
+/* ─── Section list ─── */
+.cmf-side {
+  min-width: 0;
+}
+
+.cmf-side-title {
+  margin: 0 0 10px;
+  text-wrap: balance;
+  color: var(--cmf-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cmf-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmf-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--cmf-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cmf-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .cmf-item:hover { background: var(--cmf-tint); }
+}
+.cmf-item:active { transform: translateY(1px); }
+.cmf-item:focus-visible { outline: 2px solid var(--cmf-focus); outline-offset: 2px; }
+.cmf-item[aria-pressed='true'] { border-color: var(--cmf-accent); background: var(--cmf-tint); box-shadow: inset 3px 0 0 var(--cmf-accent); }
+.cmf-item:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+.cmf-code {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--cmf-status);
+  color: #fff;
+  font-weight: 800;
+}
+
+.cmf-item-text {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cmf-item-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cmf-rule {
+  color: var(--cmf-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cmf-bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--cmf-ground);
+}
+
+.cmf-bar span {
+  display: block;
+  height: 100%;
+  background: var(--cmf-status);
+  transform-origin: left center;
+  transition: transform 0.4s var(--cmf-ease);
+}
+
+.cmf-count {
+  color: var(--cmf-muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmf-empty {
+  margin: 0 0 10px;
+  padding: 16px;
+  border: 1px dashed var(--cmf-line);
+  border-radius: 10px;
+  color: var(--cmf-muted);
+  font-size: 14px;
+}
+
+.cmf-count strong {
+  color: var(--cmf-status);
+  font-size: 14px;
+}
+
+/* Loading skeleton */
+.cmf-skeleton {
+  height: 72px;
+  border-radius: 10px;
+  background: var(--cmf-ground);
+  animation: cmf-pulse 1.4s var(--cmf-ease) infinite alternate;
+}
+
+@keyframes cmf-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+/* Legend */
+.cmf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cmf-muted);
+  font-size: 12.5px;
+}
+
+.cmf-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.cmf-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--cmf-status);
+}
+
+.cmf-swatch-gate {
+  border: 2px solid var(--cmf-gate);
+  background: var(--cmf-gate-bg);
+}
+
+/* ─── Narrow frame (phones, tablets, laptop with sidebar): map on top, list below ───
+   Based on the frame's own width, not the screen, so it works inside any page layout. */
+@container cmf (max-width: 700px) {
+  .cmf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cmf-viewport {
+    max-height: none;
+  }
+
+  /* The map is drawn smaller on phones, so its text is drawn bigger to stay readable. */
+  .cmf-label { font-size: 34px; stroke-width: 11px; }
+  .cmf-landmark { font-size: 26px; }
+  .cmf-gate text { font-size: 22px; }
+
+  /* Readable list text on phones */
+  .cmf-item-name { font-size: 16px; }
+  .cmf-rule,
+  .cmf-count,
+  .cmf-legend { font-size: 14px; }
+  .cmf-count strong { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmf-bar span { transition: none; }
+  .cmf-skeleton { animation: none; }
+  .cmf-item:active,
+  .cmf-retry:active { transform: none; }
+}

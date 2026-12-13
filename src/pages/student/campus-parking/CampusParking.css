@@ -1,0 +1,102 @@
+.cp-header h1 {
+  color: #14284b;
+  font-size: clamp(22px, 4vw, 26px);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Map card */
+.cp-card {
+  padding: 18px 18px 22px;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(20, 40, 75, 0.06);
+}
+
+.cp-card-head {
+  margin-bottom: 16px;
+}
+
+.cp-card-head h2 {
+  margin: 0;
+  text-wrap: balance;
+  color: #14284b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cp-card-head p {
+  margin: 4px 0 0;
+  color: #5f6e85;
+  font-size: 13px;
+}
+
+.cp-back {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .cp-back:hover { text-decoration: underline; }
+}
+
+.cp-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Stats */
+.cp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cp-stat {
+  min-width: 0;
+  padding: 18px 16px;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cp-stat h2 {
+  margin: 0;
+  color: #5f6e85;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.cp-stat-value {
+  margin: 10px 0 0;
+  color: #14284b;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-stat-vacant {
+  color: var(--primary);
+}
+
+@media (max-width: 720px) {
+  .cp-card {
+    padding: 14px 12px 18px;
+  }
+
+  .cp-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,71 @@
+/* Hallmark · component: dialog extras · genre: utilitarian admin · theme: existing admin tokens
+ * Additions for AdminDialog on top of ReviewDialog.css (which stays unchanged).
+ * states: default · hover · focus · disabled · loading · error · success
+ */
+.review-dialog.is-wide { width: min(640px, calc(100vw - 24px)); }
+
+.rd-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #0f1b3d;
+  background: #f8fafd;
+  border: 1.5px solid #cbd6ec;
+  border-radius: 12px;
+}
+.rd-field select:focus-visible {
+  outline: none;
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23, 77, 151, 0.22);
+}
+.rd-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.rd-ok {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #14532d;
+  background: #e6f6ec;
+  border: 1px solid #a7dcb9;
+  border-radius: 12px;
+}
+.rd-note {
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5a3d00;
+  background: #fff6dc;
+  border: 1px solid #f1d58a;
+  border-radius: 12px;
+}
+
+/* Read-only details (user detail dialog) */
+.rd-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin: 0; }
+.rd-details div { min-width: 0; }
+.rd-details dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #475a7e; }
+.rd-details dd { margin: 3px 0 0; font-size: 15px; font-weight: 600; color: #0a1f4d; overflow-wrap: anywhere; }
+.rd-section-title { margin: 6px 0 0; font-size: 15px; font-weight: 800; color: #0a1f4d; }
+.rd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rd-list li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px;
+  padding: 10px 14px; font-size: 14px; color: #0f1b3d; background: #f8fafd; border: 1px solid #e3e9f4; border-radius: 12px;
+}
+.rd-list .rd-plate { font-size: 15px; }
+.rd-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rd-btn.primary { color: #fff; background: var(--primary); border: 0; }
+.rd-btn.danger { color: #b4202d; background: #fff; border: 1.5px solid #f0b5ba; }
+.rd-btn.danger:hover:not(:disabled) { filter: none; background: #fdeef0; }
+
+@media (max-width: 480px) {
+  .rd-row, .rd-details { grid-template-columns: 1fr; }
+}
+.rd-confirm-text { margin: 0 0 10px; }
+
+/* Wraps a form's fields so they can be locked (disabled) while the "Are you sure?" step shows. */
+.rd-fieldset { display: flex; flex-direction: column; gap: inherit; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rd-fieldset:disabled { opacity: 0.7; }

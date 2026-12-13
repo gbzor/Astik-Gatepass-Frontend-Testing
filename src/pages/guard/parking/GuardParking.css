@@ -1,0 +1,23 @@
+/* Guard Campus Parking: the admin page's styles (AdminCampusParking.css) plus the area table cells. */
+
+.page-guard-parking .parking-table td {
+  padding: 12px;
+  border-bottom: 1px solid #edf1f7;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.page-guard-parking .parking-table tr:last-child td { border-bottom: 0; }
+.page-guard-parking .parking-table td:first-child { font-weight: 700; }
+
+/* Free spaces: the word or number is always shown, the colour only helps. */
+.page-guard-parking .area-free {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.page-guard-parking .area-free.free { color: #14532d; background: #d5f5df; }
+.page-guard-parking .area-free.almost { color: #7a4b00; background: #fef0c7; }
+.page-guard-parking .area-free.full { color: #8e1b26; background: #ffdfe2; }

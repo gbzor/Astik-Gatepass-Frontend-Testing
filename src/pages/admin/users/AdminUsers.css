@@ -1,0 +1,41 @@
+/* Hallmark · page: Users (admin) · genre: utilitarian admin · theme: existing admin tokens
+ * Builds on AdminApplicants.css (.page-applicants: topbar, table-card, filters, rows, pills, btn).
+ * Only what differs for the Users list lives here.
+ * states: default · hover · focus · active · disabled · loading (aria-busy) · error · success (status line)
+ */
+.page-users .users-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 22px 26px 0;
+}
+.page-users .users-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--heading); }
+.page-users .btn.add-guard { color: #fff; background: var(--primary); border: 1px solid var(--primary); }
+.page-users .btn.add-guard:hover { filter: brightness(1.1); }
+
+.page-users .status-select { display: flex; align-items: center; gap: 8px; }
+.page-users .status-select label { font-size: 14px; font-weight: 700; color: #1b2a4a; }
+.page-users .status-select select {
+  min-height: 44px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--heading);
+  background: #f1f5fb; border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+}
+.page-users .status-select select:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.page-users .user-filters { flex-wrap: wrap; border-radius: 22px; }
+
+.page-users .row { grid-template-columns: 2.4fr 1.2fr 1.3fr 0.9fr 2.4fr; }
+.page-users .person-text { display: flex; flex-direction: column; min-width: 0; }
+.page-users .person-email { font-size: 13px; color: #5f6b80; overflow-wrap: anywhere; }
+.page-users .role-cell { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.page-users .pill.type-guard { color: #0f5e63; background: #d6f1f2; }
+.page-users .pill.type-admin { color: #0a1f4d; background: #e3e8f2; }
+.page-users .pill.user-active { color: #14532d; background: #d7f2e1; }
+.page-users .pill.user-disabled { color: #8e1b26; background: #fbe1e3; }
+
+.page-users .status-msg.ok { color: #14532d; font-weight: 600; }
+.page-users .status-msg:empty { padding: 0; }
+
+@media (max-width: 900px) {
+  .page-users .users-head { padding: 16px 16px 0; }
+  .page-users .status-select { width: 100%; }
+  .page-users .status-select select { flex: 1; }
+  .page-users .btn.add-guard { width: 100%; }
+}

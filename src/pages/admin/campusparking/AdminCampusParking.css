@@ -1,0 +1,183 @@
+.page-parking {
+  background: #fff;
+}
+
+.page-parking h1,
+.page-parking h2,
+.page-parking p {
+  margin: 0;
+}
+
+.parking-header h1 {
+  font-size: clamp(26px, 4vw, 32px);
+  text-wrap: balance;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0b2a5c;
+  overflow-wrap: anywhere;
+}
+
+.parking-header p {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Summary row */
+.parking-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parking-stat {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.parking-stat-label {
+  color: #5f6e85;
+  font-size: 13px;
+}
+
+.parking-stat-value {
+  color: var(--heading);
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.parking-stat-value.is-free { color: var(--primary); }
+.parking-stat-value.is-full { color: #c62828; }
+
+/* Cards */
+.parking-card {
+  min-width: 0;
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #dce5f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(20, 40, 75, 0.06);
+}
+
+.parking-card-head {
+  margin-bottom: 16px;
+}
+
+.parking-card-head h2 {
+  text-wrap: balance;
+  color: var(--heading);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.parking-card-head p {
+  margin-top: 4px;
+  color: #5f6e85;
+  font-size: 13px;
+}
+
+.parking-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Vehicle table (template) */
+.parking-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #dce5f1;
+  border-radius: 10px;
+}
+
+.parking-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.parking-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dce5f1;
+  background: #f6f9fd;
+  color: #5f6e85;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.parking-empty {
+  padding: 28px 12px;
+  color: #5f6e85;
+  text-align: center;
+}
+
+/* Gates */
+.parking-gates {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parking-gates li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--heading);
+}
+
+.parking-gate-code {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #7a5a00;
+  border-radius: 8px;
+  background: #fff4d6;
+  color: #7a5a00;
+  font-weight: 800;
+}
+
+.parking-gate-street {
+  display: block;
+  margin-top: 2px;
+  color: #5f6e85;
+  font-size: 12.5px;
+}
+
+@media (max-width: 1100px) {
+  .parking-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parking-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .parking-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .parking-card {
+    padding: 14px;
+  }
+}

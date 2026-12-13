@@ -1,0 +1,55 @@
+/* Shared by SearchBox and Pagination on the admin list pages (Applicants, Records). */
+
+.search .search-hint {
+  margin: 6px 0 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b4202d;
+}
+.search input[aria-invalid="true"] {
+  border-color: #b4202d;
+}
+/* Hide the browser's own clear (x) button; the field is cleared by deleting the text. */
+.search input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pager-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475a7e;
+  white-space: nowrap;
+}
+.pager button {
+  min-width: 96px;
+  height: 44px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #fff;
+  border: 1.5px solid #cbd6ec;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pager button:hover:not(:disabled) {
+  background: #f1f5fb;
+}
+.pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .pager {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
