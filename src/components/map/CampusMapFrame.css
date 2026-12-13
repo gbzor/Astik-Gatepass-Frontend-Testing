@@ -22,6 +22,10 @@
   --cmf-closed: #5f6b7a;
   --cmf-gate: #7a5a00;
   --cmf-gate-bg: #fff4d6;
+  --cmf-building: #e4e9f1;
+  --cmf-building-edge: #c3ccd9;
+  --cmf-building-hover: #d6deea;
+  --cmf-building-text: #4f5d73;
   --cmf-radius: 12px;
   --cmf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -65,6 +69,31 @@
   font-weight: 500;
   text-anchor: middle;
   dominant-baseline: middle;
+}
+
+.cmf-buildings polygon {
+  fill: var(--cmf-building);
+  stroke: var(--cmf-building-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .cmf-buildings polygon:hover { fill: var(--cmf-building-hover); }
+}
+
+.cmf-building-labels text {
+  fill: var(--cmf-building-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: var(--cmf-building);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .cmf-section {
