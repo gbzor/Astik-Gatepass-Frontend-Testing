@@ -51,6 +51,7 @@ export default function Dashboard() {
   const { user } = useAuth()
   const [applications, setApplications] = useState(null)
   const [error, setError] = useState('')
+  const [now] = useState(() => Date.now()) // read the clock once, not on every render
 
   useEffect(() => {
     getMyApplications()
@@ -65,6 +66,7 @@ export default function Dashboard() {
     { label: 'Pending Applications', value: count('pending') },
   ]
   const reminders = getReminders(user, applications?.[0])
+  const hasSticker = applications?.some((a) => a.status === 'approved' && new Date(a.expiresAt).getTime() > now)
 
   return (
     <>
@@ -90,7 +92,15 @@ export default function Dashboard() {
         <section className="dash-card">
           <h2>Quick Actions</h2>
           <div className="dash-actions">
-            <Link className="dash-action dash-action-primary" to="/vehicle-registration">
+            {hasSticker && (
+              <Link className="dash-action dash-action-primary" to="/my-stickers">
+                Show My Sticker QR
+              </Link>
+            )}
+            <Link
+              className={`dash-action${hasSticker ? '' : ' dash-action-primary'}`}
+              to="/vehicle-registration"
+            >
               Apply for Car Sticker
             </Link>
             <Link className="dash-action" to="/application-status">

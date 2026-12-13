@@ -7,6 +7,7 @@ const MEMBER_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/vehicle-registration', label: 'Apply for Car Sticker' },
   { to: '/application-status', label: 'Application Status' },
+  { to: '/my-stickers', label: 'My Stickers' },
   { to: '/campus-parking', label: 'Campus Parking' },
   { to: '/parking-history', label: 'Parking History' },
   { to: '/profile', label: 'My Profile' },

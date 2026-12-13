@@ -1,10 +1,12 @@
 import { useMemo } from 'react'
+import { BUILDINGS } from '../../data/campusBuildings'
 import { CAMPUS, STATUS, ruleLabel } from '../../data/campusMap'
 import './CampusMapFrame.css'
 
 // CAMPUS MAP FRAME
 // The shared map for the student/faculty, guard and admin Campus Parking pages. It draws the campus
-// outline, sections A–E (coloured by status, with "x free"), the gates, a section list and a legend.
+// outline, the campus buildings (OpenStreetMap), sections A–E (coloured by status, with "x free"),
+// the gates, a section list and a legend.
 //
 //   campus     map settings from GET /api/parking/map -> map (name, fitBounds, boundary, attribution).
 //              Falls back to the copy in data/campusMap.js while it loads.
@@ -28,6 +30,31 @@ function projection([[west, south], [east, north]]) {
 }
 
 const points = (ring, xy) => ring.map((p) => xy(p).map((v) => v.toFixed(1)).join(',')).join(' ')
+
+// Buildings big enough (m²) to carry a printed name; smaller named ones show it on hover.
+const LABEL_MIN_AREA = 400
+// "Dolan Building" -> "Dolan", "James O'Brien Library" -> "Library": short labels fit the map.
+const SHORT_NAMES = {
+  "James O'Brien Library": 'Library',
+  'Christ the King Church': 'Church',
+  'University Gymnasium': 'Gymnasium',
+  'Physical Plant Administration': 'Physical Plant',
+}
+const shortName = (name) => SHORT_NAMES[name] ?? name.replace(/ Building$/, '')
+// A building name is hidden when it would sit under a section's "x free" label (map units).
+const LABEL_CLEAR_X = 90
+const LABEL_CLEAR_Y = 30
+
+// Is [lng, lat] inside the campus outline? (ray casting)
+function insideRing([x, y], ring) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
 
 const TIME = new Intl.DateTimeFormat('en-PH', { hour: 'numeric', minute: '2-digit' })
 
@@ -59,6 +86,22 @@ export default function CampusMapFrame({
 }) {
   const shape = campus?.boundary ? campus : CAMPUS
   const { xy, viewW, viewH } = useMemo(() => projection(shape.fitBounds), [shape.fitBounds])
+  const buildings = useMemo(() => {
+    const sectionLabels = sections.filter((s) => s.labelAt).map((s) => xy(s.labelAt))
+    const underSectionLabel = ([x, y]) =>
+      sectionLabels.some(([sx, sy]) => Math.abs(sx - x) < LABEL_CLEAR_X && Math.abs(sy - y) < LABEL_CLEAR_Y)
+    return BUILDINGS.filter((b) => insideRing(b.at, shape.boundary)).map((b, i) => {
+      const at = xy(b.at)
+      const named = b.name && b.area >= LABEL_MIN_AREA && !underSectionLabel(at)
+      return {
+        key: `${b.name ?? 'building'}-${i}`,
+        name: b.name,
+        label: named ? shortName(b.name) : null,
+        points: points(b.ring, xy),
+        at,
+      }
+    })
+  }, [xy, shape.boundary, sections])
   const select = (code) => onSelect?.(code === selectedCode ? null : code)
   const busy = state === 'loading'
 
@@ -76,9 +119,22 @@ export default function CampusMapFrame({
             className="cmf-svg"
             viewBox={`0 0 ${viewW.toFixed(0)} ${viewH.toFixed(0)}`}
             role="img"
-            aria-label={`Map of ${shape.name} showing parking sections ${sections.map((s) => s.code).join(', ')}`}
+            aria-label={`Map of ${shape.name} showing campus buildings and parking sections ${sections.map((s) => s.code).join(', ')}`}
           >
             <polygon className="cmf-campus" points={points(shape.boundary, xy)} />
+
+            <g className="cmf-buildings">
+              {buildings.map((b) => (
+                <polygon key={b.key} points={b.points}>
+                  {b.name && <title>{b.name}</title>}
+                </polygon>
+              ))}
+            </g>
+            <g className="cmf-building-labels" aria-hidden="true">
+              {buildings.filter((b) => b.label).map((b) => (
+                <text key={b.key} x={b.at[0]} y={b.at[1]}>{b.label}</text>
+              ))}
+            </g>
 
             {landmarks.map((l) => {
               const [x, y] = xy(l.location)

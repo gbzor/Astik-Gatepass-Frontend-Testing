@@ -30,8 +30,8 @@ export const CAMPUS = {
 export const LANDMARKS = [
   // Label positions nudged slightly off the real centres so they don't sit on a section or the campus edge.
   { name: 'Soccer field', location: [123.18466, 13.63228] },
-  { name: 'Ignatius Park', location: [123.184092, 13.630921] },
-  { name: 'Gymnasium', location: [123.18472, 13.62955] },
+  { name: 'Ignatius Park', location: [123.18438, 13.63098] },
+  // The gymnasium is labelled by its building outline (data/campusBuildings.js).
 ]
 
 // Labels for the backend's section status (PARKING_SECTION_STATUS).

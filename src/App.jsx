@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import StudentLayout from "./components/student/StudentLayout";
 import Dashboard from "./pages/student/dashboard/Dashboard";
 import VehicleRegistration from "./pages/student/vehicle-registration/VehicleRegistration";
+import MyStickers from "./pages/student/my-stickers/MyStickers";
 import CampusParking from "./pages/student/campus-parking/CampusParking";
 import ApplicationStatus from "./pages/student/application-status/ApplicationStatus";
 import Profile from "./pages/student/profile/Profile";
@@ -43,6 +44,7 @@ export default function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/vehicle-registration" element={<VehicleRegistration />} />
               <Route path="/application-status" element={<ApplicationStatus />} />
+              <Route path="/my-stickers" element={<MyStickers />} />
               {/* User pages (added by the users frontend developer) */}
               <Route path="/profile" element={<Profile />} />
               <Route path="/parking-history" element={<ParkingHistory />} />
