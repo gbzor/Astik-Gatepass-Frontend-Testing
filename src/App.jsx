@@ -7,6 +7,8 @@ import CampusParking from "./pages/student/campus-parking/CampusParking";
 import ApplicationStatus from "./pages/student/application-status/ApplicationStatus";
 import Profile from "./pages/student/profile/Profile";
 import ParkingHistory from "./pages/student/parking-history/ParkingHistory";
+import HelpLayout from "./pages/help/HelpLayout";
+import Help from "./pages/help/Help";
 import Home from "./pages/Home";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -37,6 +39,10 @@ export default function App() {
           <Route path="/register" element={<Register key="student" role="student" />} />
           <Route path="/register/faculty" element={<Register key="faculty" role="faculty" />} />
           <Route path="/status" element={<Home />} />
+          {/* Public help (added by the users frontend developer) */}
+          <Route element={<HelpLayout />}>
+            <Route path="/help" element={<Help />} />
+          </Route>
 
           {/* Students and faculty */}
           <Route element={<ProtectedRoute roles={MEMBERS} />}>

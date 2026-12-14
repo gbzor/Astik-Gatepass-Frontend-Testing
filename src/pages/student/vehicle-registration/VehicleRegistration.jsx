@@ -325,7 +325,11 @@ export default function VehicleRegistration() {
             </div>
 
             <p className="vr-note vr-upload-note">
-              Upload a PDF, JPG or PNG of each document, at most 4 MB per file.
+              Upload a PDF, JPG or PNG of each document, at most 4 MB per file.{' '}
+              {/* New tab, so the typed details and chosen files are not lost. */}
+              <a href="/help#documents" target="_blank" rel="noreferrer">
+                Which documents do I need?<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </p>
             <div className="vr-uploads">
               {DOCUMENTS.map(({ type: name, label }) => (

@@ -111,6 +111,12 @@ export default function Login() {
               Create an account
             </Link>
           </p>
+          <p className="register">
+            Need help?{' '}
+            <Link className="link" to="/help">
+              See how it works
+            </Link>
+          </p>
         </form>
       </main>
     </div>
