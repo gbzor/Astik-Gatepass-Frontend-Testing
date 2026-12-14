@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router'
-import StudentLayout from '../../components/student/StudentLayout.jsx'
+import UserLayout from '../../components/user/UserLayout.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { homeFor } from '../../utils.js'
 
@@ -15,7 +15,7 @@ export default function HelpLayout() {
       </p>
     )
   }
-  if (user?.role === 'student' || user?.role === 'faculty') return <StudentLayout />
+  if (user?.role === 'student' || user?.role === 'faculty') return <UserLayout />
   return (
     <main className="help-public">
       <div className="student-content">

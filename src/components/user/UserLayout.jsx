@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router'
 import seal from '../../assets/seal.png'
 import { useAuth } from '../../context/AuthContext.jsx'
-import './StudentLayout.css'
+import './UserLayout.css'
 
 const MEMBER_ITEMS = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -21,7 +21,7 @@ const GUARD_ITEMS = [
 
 const ROLE_LABELS = { student: 'Student', faculty: 'Faculty', guard: 'Gate guard' }
 
-export default function StudentLayout() {
+export default function UserLayout() {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
   const navItems = user.role === 'guard' ? GUARD_ITEMS : MEMBER_ITEMS
