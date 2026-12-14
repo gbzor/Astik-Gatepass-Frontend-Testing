@@ -288,6 +288,9 @@ function ApplicationDetails({ application, onUploaded }) {
       <section className="as-card as-next">
         <h2>What happens next</h2>
         <p>{NEXT_TEXT[status]}</p>
+        <p>
+          <Link to="/help">Questions? See Help</Link>
+        </p>
       </section>
     </div>
   )

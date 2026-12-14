@@ -317,6 +317,13 @@ export default function Register({ role }) {
               Sign in
             </Link>
           </p>
+          <p className="register">
+            Need help?{' '}
+            {/* New tab, so the typed details are not lost. */}
+            <a className="link" href="/help" target="_blank" rel="noreferrer">
+              See how it works<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </form>
       </main>
     </div>

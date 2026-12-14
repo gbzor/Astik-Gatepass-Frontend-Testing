@@ -92,6 +92,11 @@
   margin-top: 26px;
 }
 
+.vr-upload-note a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .vr-uploads {
   display: grid;
   grid-template-columns: 1fr 1fr;

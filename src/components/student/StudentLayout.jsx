@@ -11,6 +11,7 @@ const MEMBER_ITEMS = [
   { to: '/campus-parking', label: 'Campus Parking' },
   { to: '/parking-history', label: 'Parking History' },
   { to: '/profile', label: 'My Profile' },
+  { to: '/help', label: 'Help' },
 ]
 
 const GUARD_ITEMS = [
