@@ -1,12 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
-import StudentLayout from "./components/student/StudentLayout";
-import Dashboard from "./pages/student/dashboard/Dashboard";
-import VehicleRegistration from "./pages/student/vehicle-registration/VehicleRegistration";
-import MyStickers from "./pages/student/my-stickers/MyStickers";
-import CampusParking from "./pages/student/campus-parking/CampusParking";
-import ApplicationStatus from "./pages/student/application-status/ApplicationStatus";
-import Profile from "./pages/student/profile/Profile";
-import ParkingHistory from "./pages/student/parking-history/ParkingHistory";
+import UserLayout from "./components/user/UserLayout";
+import Dashboard from "./pages/user/dashboard/Dashboard";
+import VehicleRegistration from "./pages/user/vehicle-registration/VehicleRegistration";
+import MyStickers from "./pages/user/my-stickers/MyStickers";
+import CampusParking from "./pages/user/campus-parking/CampusParking";
+import ApplicationStatus from "./pages/user/application-status/ApplicationStatus";
+import Profile from "./pages/user/profile/Profile";
+import ParkingHistory from "./pages/user/parking-history/ParkingHistory";
 import HelpLayout from "./pages/help/HelpLayout";
 import Help from "./pages/help/Help";
 import Home from "./pages/Home";
@@ -46,7 +46,7 @@ export default function App() {
 
           {/* Students and faculty */}
           <Route element={<ProtectedRoute roles={MEMBERS} />}>
-            <Route element={<StudentLayout />}>
+            <Route element={<UserLayout />}>
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/vehicle-registration" element={<VehicleRegistration />} />
               <Route path="/application-status" element={<ApplicationStatus />} />
@@ -59,7 +59,7 @@ export default function App() {
 
           {/* The live map for members (guards have their own at /gate/parking) */}
           <Route element={<ProtectedRoute roles={MEMBERS} />}>
-            <Route element={<StudentLayout />}>
+            <Route element={<UserLayout />}>
               <Route path="/campus-parking" element={<CampusParking />} />
             </Route>
           </Route>

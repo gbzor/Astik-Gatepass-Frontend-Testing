@@ -36,7 +36,7 @@
   min-width: 0;
 }
 
-/* ─── Map viewport (the real MapLibre map will fill this exact box) ─── */
+/* ─── Map viewport (the box the SVG campus map is drawn in) ─── */
 .cmf-viewport {
   position: relative;
   width: 100%;
@@ -185,7 +185,7 @@
 .cmf-state-error { color: var(--cmf-full); }
 .cmf-state-error .cmf-state-dot { background: var(--cmf-full); }
 
-/* Map credit (bottom right): must stay visible (OpenStreetMap / OpenFreeMap terms) */
+/* Map credit (bottom right): must stay visible (OpenStreetMap licence, ODbL) */
 .cmf-credit {
   position: absolute;
   right: 0;

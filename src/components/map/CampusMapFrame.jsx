@@ -14,7 +14,7 @@ import './CampusMapFrame.css'
 //   gates      GET /api/parking/map -> gates
 //   state      'loading' | 'live' | 'reconnecting' | 'error'
 //   updatedAt  the `updatedAt` of the latest live event
-//   children   optional: a MapLibre <div> later. It fills the same frame, so the layout stays.
+//   children   optional: content drawn in place of the SVG map (no page uses it today).
 
 const ASPECT_LAT = 13.6309 // campus latitude: corrects longitude so shapes aren't stretched
 const LNG_SCALE = Math.cos((ASPECT_LAT * Math.PI) / 180)
@@ -180,8 +180,8 @@ export default function CampusMapFrame({
           </div>
         )}
 
-        {/* The SVG preview draws only OpenStreetMap outlines (no OpenFreeMap tiles), so it credits OSM.
-            When a MapLibre map is passed as children, credit the API's map.attribution instead. */}
+        {/* The SVG map is drawn from OpenStreetMap data, so it credits OpenStreetMap (ODbL licence).
+            If other content is passed as children, it uses the API's map.attribution instead. */}
         <figcaption className="cmf-credit">{children ? shape.attribution : CAMPUS.attribution}</figcaption>
       </figure>
 
